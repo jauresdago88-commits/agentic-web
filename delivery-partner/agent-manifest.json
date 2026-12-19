@@ -1,0 +1,75 @@
+{
+  "brand": "Delivery partner (demo)",
+  "networks": [
+    {
+      "name": "delivery_partner",
+      "front_man": "delivery_desk",
+      "hocon": "./delivery_partner.network.json",
+      "description": "Delivery partner: coverage, fees and delivery times for Abidjan zones (demo data).",
+      "tags": [
+        "agentified-website",
+        "partner"
+      ],
+      "sample_queries": [
+        "Can you deliver to Cocody, and how long will it take?",
+        "What is the fee to Yopougon?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only calls the partners listed in allowed_peers, after the visitor agrees, plus the local actions of the page."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "delivery_partner",
+    "front_man": "delivery_desk",
+    "available": false,
+    "reason": "Static bundle: a public MCP facade needs an application host."
+  },
+  "theme": {
+    "primary": "#1f5f8a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "delivery_partner",
+        "front_man": "delivery_desk",
+        "aliases": [
+          "delivery_partner",
+          "delivery_desk"
+        ],
+        "url": "delivery_partner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_delivery_zones",
+      "check_delivery"
+    ]
+  }
+}

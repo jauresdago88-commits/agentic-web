@@ -1,0 +1,75 @@
+{
+  "brand": "Supplier partner (demo)",
+  "networks": [
+    {
+      "name": "supplier_partner",
+      "front_man": "supplier_desk",
+      "hocon": "./supplier_partner.network.json",
+      "description": "Supplier partner: origin and availability of ingredients (demo data).",
+      "tags": [
+        "agentified-website",
+        "partner"
+      ],
+      "sample_queries": [
+        "Where does the attieke come from?",
+        "Is ginger in stock?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only calls the partners listed in allowed_peers, after the visitor agrees, plus the local actions of the page."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "supplier_partner",
+    "front_man": "supplier_desk",
+    "available": false,
+    "reason": "Static bundle: a public MCP facade needs an application host."
+  },
+  "theme": {
+    "primary": "#8a5a1f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "supplier_partner",
+        "front_man": "supplier_desk",
+        "aliases": [
+          "supplier_partner",
+          "supplier_desk"
+        ],
+        "url": "supplier_partner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_ingredients",
+      "check_ingredient"
+    ]
+  }
+}

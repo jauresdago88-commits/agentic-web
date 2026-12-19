@@ -1,0 +1,78 @@
+{
+  "brand": "Ma-boutique Assistant",
+  "networks": [
+    {
+      "name": "ma_boutique",
+      "front_man": "boutique_assistant",
+      "hocon": "./ma_boutique.network.json",
+      "description": "Browse the menu, filter by allergens, fill your cart and place a demo order at Ma-boutique.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Which dishes are free of peanuts and gluten, and which allergens do the others contain?",
+        "Add two Garba and one Attiéké poisson braisé to my cart.",
+        "Order a Poulet braisé et allocos for pickup. My name is Awa Koné.",
+        "Can you deliver to Cocody, and how long will it take?",
+        "Can I book a table or use a promo code?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://[::1]:8084",
+    "http://[::1]:8085"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only calls the partners listed in allowed_peers, after the visitor agrees, plus the local actions of the page."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ma_boutique",
+    "front_man": "boutique_assistant",
+    "available": false,
+    "reason": "Static bundle: a public MCP facade needs an application host."
+  },
+  "theme": {
+    "primary": "#1f7a4d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ma_boutique",
+        "front_man": "boutique_assistant",
+        "aliases": ["ma_boutique", "boutique_assistant"],
+        "url": "ma_boutique"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_menu_state",
+      "get_allergens",
+      "add_to_cart",
+      "set_cart_quantities",
+      "place_demo_order"
+    ]
+  }
+}

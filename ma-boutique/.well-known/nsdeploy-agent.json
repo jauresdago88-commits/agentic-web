@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "ma_boutique",
+  "front_man": "boutique_assistant",
+  "available": false,
+  "reason": "Static bundle: a public MCP facade needs an application host."
+}

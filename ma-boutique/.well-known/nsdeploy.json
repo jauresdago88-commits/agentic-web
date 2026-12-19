@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ma_boutique",
+      "front_man": "boutique_assistant",
+      "aliases": [
+        "ma_boutique",
+        "boutique_assistant"
+      ],
+      "url": "ma_boutique"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

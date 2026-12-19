@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma-boutique: order with an agent</title>
+  <meta name="description" content="Ma-boutique: an Ivorian food shop whose menu, allergens, orders and partners are exposed to AI agents through an open agentic web network.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./shop.css">
+  <style>
+    #shop-head { background: #1f7a4d; color: #fff; padding: 1rem 1.5rem; }
+    #shop-head h1 { margin: 0; font-size: 1.5rem; }
+    #shop-head p { margin: .2rem 0 0; opacity: .92; }
+    #shop { display: grid; gap: 1.5rem; padding: 1.5rem; max-width: 1100px; margin: auto; grid-template-columns: 2fr 1fr; }
+    @media (max-width: 800px) { #shop { grid-template-columns: 1fr; } }
+    #shop section { background: #fff; border: 1px solid #ddd6c8; border-radius: 10px; padding: 1rem; }
+    #shop h2 { margin-top: 0; font-size: 1.1rem; }
+    #shop .filters label { display: inline-block; margin: 0 .8rem .3rem 0; font-size: .9rem; }
+    #shop .dish { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid #ddd6c8; }
+    #shop .dish.off { opacity: .5; }
+    #shop .dish.hit { background: #fff0ec; }
+    #shop .tags span { display: inline-block; font-size: .75rem; padding: 0 .4rem; margin: .1rem .2rem 0 0; border-radius: 4px; background: #eee; }
+    #shop .tags .al { background: #fde2d8; }
+    #shop .tags .unk { background: #fff3c4; }
+    #shop button { background: #1f7a4d; color: #fff; border: 0; border-radius: 6px; padding: .4rem .8rem; cursor: pointer; }
+    #shop button.ghost { background: #eee; color: #222; }
+    #shop button:disabled { opacity: .4; cursor: default; }
+    #shop input:not([type="checkbox"]), #shop select { padding: .4rem; width: 100%; margin: .2rem 0 .6rem; }
+    #shop .line { display: flex; justify-content: space-between; align-items: center; padding: .3rem 0; }
+    #shop #msg { min-height: 1.4em; color: #a33; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header id="shop-head">
+    <h1>Ma-boutique</h1>
+    <p>Ivorian food you can order by hand or through AI agents. Demo checkout: nothing is paid.</p>
+  </header>
+
+  <main id="shop">
+    <section>
+      <h2>Menu</h2>
+      <div class="filters" id="filters"></div>
+      <div id="menu"></div>
+      <p><small>With an allergen filter on, dishes that contain it are highlighted and dishes without allergen data are marked unknown. Cross-contact is not documented: if you have a severe allergy, confirm with the restaurant.</small></p>
+    </section>
+
+    <section>
+      <h2>Your order</h2>
+      <div id="cart"></div>
+      <p><strong>Total: <span id="total">0</span> FCFA</strong></p>
+      <label>Name <input id="name" autocomplete="name"></label>
+      <label>Mode
+        <select id="fulfillment">
+          <option value="pickup">Pickup</option>
+          <option value="delivery">Delivery</option>
+        </select>
+      </label>
+      <label id="addr-wrap" hidden>Address <input id="address" autocomplete="street-address"></label>
+      <button id="order">Place demo order</button>
+      <p id="msg" role="status"></p>
+      <div id="last"></div>
+    </section>
+  </main>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Ma-boutique</h2>
+    <p>Ask about the menu and allergens, or let the assistant fill your cart and place a demo order. It can also ask our delivery and supplier partners what they offer.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-tools">
+        <div data-ns-slot="agents"></div>
+        <details class="assistant-settings">
+          <summary>⚙ AI model settings</summary>
+          <div data-ns-slot="settings"></div>
+        </details>
+      </div>
+      <div data-ns-slot="chat"></div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { boutique } from "./site-actions.js";
+
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => n.toLocaleString("fr-FR");
+    const state = () => boutique.getState();
+    let excluded = [];
+
+    function tag(text, cls) {
+      const s = document.createElement("span");
+      if (cls) s.className = cls;
+      s.textContent = text;
+      return s;
+    }
+
+    function renderFilters(keys) {
+      const box = $("filters");
+      box.replaceChildren();
+      keys.forEach((k) => {
+        const l = document.createElement("label");
+        const c = document.createElement("input");
+        c.type = "checkbox";
+        c.dataset.k = k;
+        c.addEventListener("change", () => {
+          excluded = [...box.querySelectorAll("input:checked")].map((i) => i.dataset.k);
+          render();
+        });
+        l.append(c, " " + k);
+        box.append(l);
+      });
+    }
+
+    function render() {
+      const s = state();
+      if (!$("filters").children.length) renderFilters(s.allergenKeys);
+
+      const menu = $("menu");
+      menu.replaceChildren();
+      s.menu.forEach((m) => {
+        const row = document.createElement("div");
+        const unknown = m.allergens === null;
+        const hits = unknown ? [] : m.allergens.filter((a) => excluded.includes(a));
+        row.className = "dish" + (m.available ? "" : " off") + (hits.length ? " hit" : "");
+
+        const left = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = `${m.name} · ${fmt(m.priceFcfa)} FCFA`;
+        const tags = document.createElement("div");
+        tags.className = "tags";
+        m.diet.forEach((d) => tags.append(tag(d)));
+        if (unknown) tags.append(tag("allergens: unknown", "unk"));
+        else m.allergens.forEach((a) => tags.append(tag(a, "al")));
+        if (!m.available) tags.append(tag("unavailable"));
+        const ing = document.createElement("small");
+        ing.textContent = m.ingredients.join(", ");
+        left.append(title, tags, ing);
+
+        const btn = document.createElement("button");
+        btn.textContent = "Add";
+        btn.disabled = !m.available;
+        btn.addEventListener("click", () => {
+          const r = boutique.addItem(m.id, 1);
+          $("msg").textContent = r.ok ? "" : r.reason;
+        });
+        row.append(left, btn);
+        menu.append(row);
+      });
+
+      const cart = $("cart");
+      cart.replaceChildren();
+      if (!s.cart.lines.length) cart.textContent = "Your cart is empty.";
+      s.cart.lines.forEach((l) => {
+        const row = document.createElement("div");
+        row.className = "line";
+        const label = document.createElement("span");
+        label.textContent = `${l.quantity} × ${l.name} (${fmt(l.lineFcfa)})`;
+        const minus = document.createElement("button");
+        minus.className = "ghost";
+        minus.textContent = "−";
+        minus.addEventListener("click", () => {
+          boutique.setQuantities([{ id: l.id, quantity: l.quantity - 1 }]);
+        });
+        row.append(label, minus);
+        cart.append(row);
+      });
+      $("total").textContent = fmt(s.cart.totalFcfa);
+
+      const last = $("last");
+      last.replaceChildren();
+      if (s.lastOrder) {
+        const o = s.lastOrder;
+        const p = document.createElement("p");
+        p.textContent = `Last order ${o.number}: ${fmt(o.totalFcfa)} FCFA, ${o.fulfillment}. ${o.status}.`;
+        last.append(p);
+      }
+    }
+
+    $("fulfillment").addEventListener("change", (e) => {
+      $("addr-wrap").hidden = e.target.value !== "delivery";
+    });
+
+    $("order").addEventListener("click", () => {
+      const s = state();
+      if (!confirm(`Place the demo order (${fmt(s.cart.totalFcfa)} FCFA)? Nothing is paid.`)) return;
+      const r = boutique.placeOrder({
+        customerName: $("name").value,
+        fulfillment: $("fulfillment").value,
+        address: $("address").value,
+        expectedVersion: s.cart.version,
+      });
+      $("msg").textContent = r.ok ? "" : r.reason;
+    });
+
+    addEventListener("boutique:change", render);
+    render();
+  </script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

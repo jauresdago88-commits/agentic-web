@@ -1,0 +1,6 @@
+main#shop .filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .3rem .6rem; padding: .6rem; border: 1px solid #ddd6c8; border-radius: 8px; margin-bottom: .8rem; }
+main#shop .filters label { margin: 0; }
+main#shop .dish { flex-wrap: wrap; align-items: flex-start; }
+main#shop .dish > div { flex: 1 1 220px; min-width: 0; }
+main#shop .dish strong { display: block; }
+main#shop .dish button { flex: none; align-self: flex-start; }

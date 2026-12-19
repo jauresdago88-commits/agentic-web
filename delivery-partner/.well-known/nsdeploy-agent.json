@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "delivery_partner",
+  "front_man": "delivery_desk",
+  "available": false,
+  "reason": "Static bundle: a public MCP facade needs an application host."
+}

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "ma_boutique"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

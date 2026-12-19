@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery partner (demo)</title>
+  <meta name="description" content="Delivery partner: coverage, fees and delivery times for Abidjan zones (demo data).">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./shop.css">
+  <style>
+    #shop-head { background: #1f7a4d; color: #fff; padding: 1rem 1.5rem; }
+    #shop-head h1 { margin: 0; font-size: 1.5rem; }
+    #shop-head p { margin: .2rem 0 0; opacity: .92; }
+    #shop { display: grid; gap: 1.5rem; padding: 1.5rem; max-width: 1100px; margin: auto; grid-template-columns: 2fr 1fr; }
+    @media (max-width: 800px) { #shop { grid-template-columns: 1fr; } }
+    #shop section { background: #fff; border: 1px solid #ddd6c8; border-radius: 10px; padding: 1rem; }
+    #shop h2 { margin-top: 0; font-size: 1.1rem; }
+    #shop .filters label { display: inline-block; margin: 0 .8rem .3rem 0; font-size: .9rem; }
+    #shop .dish { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid #ddd6c8; }
+    #shop .dish.off { opacity: .5; }
+    #shop .dish.hit { background: #fff0ec; }
+    #shop .tags span { display: inline-block; font-size: .75rem; padding: 0 .4rem; margin: .1rem .2rem 0 0; border-radius: 4px; background: #eee; }
+    #shop .tags .al { background: #fde2d8; }
+    #shop .tags .unk { background: #fff3c4; }
+    #shop button { background: #1f7a4d; color: #fff; border: 0; border-radius: 6px; padding: .4rem .8rem; cursor: pointer; }
+    #shop button.ghost { background: #eee; color: #222; }
+    #shop button:disabled { opacity: .4; cursor: default; }
+    #shop input:not([type="checkbox"]), #shop select { padding: .4rem; width: 100%; margin: .2rem 0 .6rem; }
+    #shop .line { display: flex; justify-content: space-between; align-items: center; padding: .3rem 0; }
+    #shop #msg { min-height: 1.4em; color: #a33; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header id="shop-head">
+    <h1>Delivery partner (demo)</h1>
+    <p>Demo delivery service for Abidjan. Example data, not a real service.</p>
+  </header>
+  <main id="shop">
+    <section>
+      <h2>Delivery zones</h2>
+      <div id="data"></div>
+    </section>
+  </main>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Delivery partner (demo)</h2>
+    <p>Ask which zones are covered, the delivery fee in FCFA and the estimated time.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-tools">
+        <div data-ns-slot="agents"></div>
+        <details class="assistant-settings">
+          <summary>⚙ AI model settings</summary>
+          <div data-ns-slot="settings"></div>
+        </details>
+      </div>
+      <div data-ns-slot="chat"></div>
+    </div>
+  </section>
+  <script type="module">
+import { partner } from "./site-actions.js";
+const root = document.getElementById("data");
+for (const entry of partner.getState().items) {
+  const item = partner.check(entry.id).item;
+  const box = document.createElement("article");
+  const h = document.createElement("h3");
+  h.textContent = item.name;
+  const p = document.createElement("p");
+  p.textContent = item.summary;
+  box.append(h, p);
+  root.append(box);
+}
+  </script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

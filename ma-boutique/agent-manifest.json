@@ -22,8 +22,8 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://[::1]:8084",
-    "http://[::1]:8085"
+    "https://jauresdago88-commits.github.io",
+    "https://jauresdago88-commits.github.io"
   ],
   "peer_policy": {
     "mode": "closed",

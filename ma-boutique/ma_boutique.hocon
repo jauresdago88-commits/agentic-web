@@ -17,8 +17,8 @@
     "version": 1
   },
   "link_labels": {
-    "https://jauresdago88-commits.github.io/agentic-web/delivery-partner/delivery_partner": "Delivery Partner (demo)",
-    "https://jauresdago88-commits.github.io/agentic-web/supplier-partner/supplier_partner": "Supplier Partner (demo)"
+    "https://jauresdago88-commits.github.io/agentic-web/delivery-partner/": "Delivery Partner (demo)",
+    "https://jauresdago88-commits.github.io/agentic-web/supplier-partner/": "Supplier Partner (demo)"
   },
   "commondefs": {
     "replacement_strings": {
@@ -154,8 +154,8 @@
       },
       "instructions": "You are the interoperability agent of Ma-boutique. For delivery, query delivery_partner. For the origin or availability of ingredients, query supplier_partner. Pass partners only what is strictly necessary (never personal data without consent). Always say which partner provided each piece of information. If a partner does not answer, say so without inventing a reply.\n{grounding_rules}\n{partner_rules}\n",
       "tools": [
-        "https://jauresdago88-commits.github.io/agentic-web/delivery-partner/delivery_partner",
-        "https://jauresdago88-commits.github.io/agentic-web/supplier-partner/supplier_partner"
+        "https://jauresdago88-commits.github.io/agentic-web/delivery-partner/",
+        "https://jauresdago88-commits.github.io/agentic-web/supplier-partner/"
       ]
     }
   ]

@@ -3,10 +3,10 @@
 // Données de démonstration : à faire valider par le restaurant avant tout usage réel.
 
 const MENU = [
-  { id: "attieke-poisson", name: "Attiéké poisson braisé", category: "main", priceFcfa: 3500, available: true,
+  { id: "attieke-poisson", name: "Riz parfumé 5 kg braisé", category: "main", priceFcfa: 3500, available: true,
     ingredients: ["attiéké (manioc)", "poisson braisé", "oignon", "tomate", "piment"],
     diet: ["gluten-free"], allergens: ["fish"] },
-  { id: "poulet-braise", name: "Poulet braisé et alloco", category: "main", priceFcfa: 4500, available: true,
+  { id: "poulet-braise", name: "Huile végétale 1 L et alloco", category: "main", priceFcfa: 4500, available: true,
     ingredients: ["poulet", "banane plantain frite", "oignon", "piment", "huile"],
     diet: ["gluten-free"], allergens: [] },
   { id: "kedjenou", name: "Kédjénou de poulet", category: "main", priceFcfa: 5000, available: true,
@@ -18,10 +18,10 @@ const MENU = [
   { id: "sauce-arachide", name: "Riz sauce arachide", category: "main", priceFcfa: 3800, available: true,
     ingredients: ["riz", "pâte d'arachide", "poulet", "tomate", "oignon"],
     diet: [], allergens: ["peanuts"] },
-  { id: "garba", name: "Garba (attiéké et thon frit)", category: "main", priceFcfa: 1500, available: true,
+  { id: "garba", name: "Sucre 1 kg (attiéké et thon frit)", category: "main", priceFcfa: 1500, available: true,
     ingredients: ["attiéké", "thon frit", "oignon", "piment", "huile"],
     diet: [], allergens: ["fish"] },
-  { id: "alloco", name: "Alloco", category: "side", priceFcfa: 1500, available: true,
+  { id: "alloco", name: "Lait en poudre 400 g", category: "side", priceFcfa: 1500, available: true,
     ingredients: ["banane plantain", "huile", "oignon", "piment"],
     diet: ["vegan", "gluten-free"], allergens: [] },
   { id: "beignets", name: "Beignets sucrés", category: "dessert", priceFcfa: 1000, available: true,

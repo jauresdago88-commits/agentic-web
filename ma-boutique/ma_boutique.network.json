@@ -3,8 +3,8 @@
     "description": "Ma-boutique: browse the menu, filter by allergens, build a cart and place a demo order. An open agent network usable by humans and by other agents.",
     "sample_queries": [
       "Which dishes are free of peanuts and gluten, and which allergens do the others contain?",
-      "Add two Garba and one Attiéké poisson braisé to my cart.",
-      "Order a Poulet braisé et allocos for pickup. My name is Awa Koné.",
+      "Add two Sucre 1 kg and one Riz parfumé 5 kg braisé to my cart.",
+      "Order a Huile végétale 1 L et allocos for pickup. My name is Awa Koné.",
       "Can you deliver to Cocody, and how long will it take?",
       "Can I book a table or use a promo code?"
     ]
@@ -17,8 +17,8 @@
     "version": 1
   },
   "link_labels": {
-    "https://jauresdago88-commits.github.io/agentic-web/delivery-partner/": "Delivery Partner (demo)",
-    "https://jauresdago88-commits.github.io/agentic-web/supplier-partner/": "Supplier Partner (demo)"
+    "https://jauresdago88-commits.github.io/agentic-web/delivery-partner/delivery_partner": "Delivery Partner (demo)",
+    "https://jauresdago88-commits.github.io/agentic-web/supplier-partner/supplier_partner": "Supplier Partner (demo)"
   },
   "commondefs": {
     "replacement_strings": {
@@ -154,8 +154,8 @@
       },
       "instructions": "You are the interoperability agent of Ma-boutique. For delivery, query delivery_partner. For the origin or availability of ingredients, query supplier_partner. Pass partners only what is strictly necessary (never personal data without consent). Always say which partner provided each piece of information. If a partner does not answer, say so without inventing a reply.\n{grounding_rules}\n{partner_rules}\n",
       "tools": [
-        "https://jauresdago88-commits.github.io/agentic-web/delivery-partner/",
-        "https://jauresdago88-commits.github.io/agentic-web/supplier-partner/"
+        "https://jauresdago88-commits.github.io/agentic-web/delivery-partner/delivery_partner",
+        "https://jauresdago88-commits.github.io/agentic-web/supplier-partner/supplier_partner"
       ]
     },
     {

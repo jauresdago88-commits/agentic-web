@@ -1,40 +1,31 @@
-// Ma-boutique: actions exposées au runtime agentique.
-// Les outils deviennent website_<nom> pour le modèle (voir actions.agentTools).
-// Données de démonstration : à faire valider par le restaurant avant tout usage réel.
+// Ma-boutique: actions exposed to the agentic runtime.
+// Tools become website_<name> for the model (see actions.agentTools).
+// Demo data: to be validated by the shop before any real use.
 
 const MENU = [
-  { id: "attieke-poisson", name: "Riz parfumé 5 kg braisé", category: "main", priceFcfa: 3500, available: true,
-    ingredients: ["attiéké (manioc)", "poisson braisé", "oignon", "tomate", "piment"],
-    diet: ["gluten-free"], allergens: ["fish"] },
-  { id: "poulet-braise", name: "Huile végétale 1 L et alloco", category: "main", priceFcfa: 4500, available: true,
-    ingredients: ["poulet", "banane plantain frite", "oignon", "piment", "huile"],
-    diet: ["gluten-free"], allergens: [] },
-  { id: "kedjenou", name: "Sucre 1 kg", category: "main", priceFcfa: 5000, available: true,
-    ingredients: ["poulet", "tomate", "aubergine", "oignon", "gingembre", "piment"],
-    diet: ["gluten-free"], allergens: [] },
-  { id: "foutou-graine", name: "Lait en poudre 400 g", category: "main", priceFcfa: 4000, available: true,
-    ingredients: ["igname", "banane plantain", "noix de palme", "poisson fumé", "viande"],
-    diet: [], allergens: ["fish"] },
-  { id: "sauce-arachide", name: "Pâtes spaghetti 500 g", category: "main", priceFcfa: 3800, available: true,
-    ingredients: ["riz", "pâte d'arachide", "poulet", "tomate", "oignon"],
-    diet: [], allergens: ["peanuts"] },
-  { id: "garba", name: "Sucre 1 kg (attiéké et thon frit)", category: "main", priceFcfa: 1500, available: true,
-    ingredients: ["attiéké", "thon frit", "oignon", "piment", "huile"],
-    diet: [], allergens: ["fish"] },
-  { id: "alloco", name: "Lait en poudre 400 g", category: "side", priceFcfa: 1500, available: true,
-    ingredients: ["banane plantain", "huile", "oignon", "piment"],
-    diet: ["vegan", "gluten-free"], allergens: [] },
-  { id: "beignets", name: "Biscuits", category: "dessert", priceFcfa: 1000, available: true,
-    ingredients: ["farine de blé", "œuf", "lait", "sucre", "huile"],
+  { id: "rice-5kg", name: "Fragrant rice 5 kg", category: "main", priceFcfa: 4500, available: true,
+    ingredients: ["rice"], diet: ["vegan", "gluten-free"], allergens: [] },
+  { id: "oil-1l", name: "Vegetable oil 1 L", category: "main", priceFcfa: 1500, available: true,
+    ingredients: ["vegetable oil"], diet: ["vegan", "gluten-free"], allergens: [] },
+  { id: "sugar-1kg", name: "Sugar 1 kg", category: "main", priceFcfa: 800, available: true,
+    ingredients: ["sugar"], diet: ["vegan", "gluten-free"], allergens: [] },
+  { id: "milk-powder-400g", name: "Powdered milk 400 g", category: "main", priceFcfa: 2500, available: true,
+    ingredients: ["milk powder"], diet: ["vegetarian", "gluten-free"], allergens: ["milk"] },
+  { id: "spaghetti-500g", name: "Spaghetti pasta 500 g", category: "main", priceFcfa: 500, available: true,
+    ingredients: ["durum wheat semolina"], diet: ["vegan"], allergens: ["gluten"] },
+  { id: "attieke-1kg", name: "Attiéké (cassava semolina) 1 kg", category: "main", priceFcfa: 1000, available: true,
+    ingredients: ["cassava"], diet: ["vegan", "gluten-free"], allergens: [] },
+  { id: "plantain-1kg", name: "Plantain bananas 1 kg", category: "side", priceFcfa: 800, available: true,
+    ingredients: ["plantain"], diet: ["vegan", "gluten-free"], allergens: [] },
+  { id: "biscuits", name: "Butter biscuits 200 g", category: "dessert", priceFcfa: 500, available: true,
+    ingredients: ["wheat flour", "egg", "milk", "sugar", "vegetable oil"],
     diet: ["vegetarian"], allergens: ["gluten", "eggs", "milk"] },
-  { id: "bissap", name: "Jus en brique 1 L", category: "drink", priceFcfa: 800, available: true,
-    ingredients: ["fleurs d'hibiscus", "sucre", "menthe"],
-    diet: ["vegan", "gluten-free"], allergens: [] },
-  { id: "gnamankoudji", name: "Soda 33 cl", category: "drink", priceFcfa: 800, available: false,
-    ingredients: ["gingembre", "ananas", "sucre"],
-    diet: ["vegan", "gluten-free"], allergens: [] },
-  { id: "plat-du-jour", name: "Produit du jour (selon arrivage)", category: "main", priceFcfa: 3000, available: true,
-    ingredients: ["variable"], diet: [], allergens: null },
+  { id: "bissap-1l", name: "Hibiscus (bissap) juice carton 1 L", category: "drink", priceFcfa: 800, available: true,
+    ingredients: ["hibiscus flowers", "sugar", "mint"], diet: ["vegan", "gluten-free"], allergens: [] },
+  { id: "ginger-drink-33cl", name: "Ginger and pineapple drink 33 cl", category: "drink", priceFcfa: 400, available: false,
+    ingredients: ["ginger", "pineapple", "sugar"], diet: ["vegan", "gluten-free"], allergens: [] },
+  { id: "spice-sachets", name: "Assorted spice sachets (composition varies)", category: "main", priceFcfa: 300, available: true,
+    ingredients: ["varies"], diet: [], allergens: null },
 ];
 
 const ALLERGEN_KEYS = ["gluten", "crustaceans", "eggs", "fish", "peanuts", "soy", "milk", "nuts", "celery", "mustard", "sesame", "sulphites", "molluscs", "lupin"];
@@ -176,7 +167,7 @@ class Boutique {
   }
 }
 
-// Instance unique, partagée avec l'interface : importez { boutique } depuis ce module.
+// Single instance, shared with the interface: import { boutique } from this module.
 export const boutique = new Boutique();
 globalThis.MaBoutique = boutique;
 
@@ -202,7 +193,7 @@ class SiteActions {
   static allergensAction() {
     return {
       name: "get_allergens",
-      description: "Check which dishes contain the given allergens. Returns CONTAINS, SAFE_ON_LISTED_ALLERGENS or UNKNOWN per dish. UNKNOWN must never be presented as safe. Cross-contact is not documented.",
+      description: "Check which products contain the given allergens. Returns CONTAINS, SAFE_ON_LISTED_ALLERGENS or UNKNOWN per product. UNKNOWN must never be presented as safe. Cross-contact is not documented.",
       effect: "read",
       inputSchema: {
         type: "object",

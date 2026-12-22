@@ -2,11 +2,11 @@
   "metadata": {
     "description": "Ma-boutique: browse the menu, filter by allergens, build a cart and place a demo order. An open agent network usable by humans and by other agents.",
     "sample_queries": [
-      "Which dishes are free of peanuts and gluten, and which allergens do the others contain?",
-      "Add two Sucre 1 kg and one Riz parfumé 5 kg braisé to my cart.",
-      "Order a Huile végétale 1 L et allocos for pickup. My name is Awa Koné.",
+      "Which products are free of gluten and milk, and which allergens do the others contain?",
+      "Add two Sugar 1 kg and one Fragrant rice 5 kg to my cart.",
+      "Order one Vegetable oil 1 L and Plantain bananas 1 kg for pickup. My name is Awa Koné.",
       "Can you deliver to Cocody, and how long will it take?",
-      "Can I book a table or use a promo code?"
+      "Can I return an item or use a promo code?"
     ]
   },
   "llm_config": {

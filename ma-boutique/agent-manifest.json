@@ -1,11 +1,11 @@
 {
-  "brand": "Ma-boutique Assistant",
+  "brand": "Akwaba Market Assistant",
   "networks": [
     {
       "name": "ma_boutique",
       "front_man": "boutique_assistant",
       "hocon": "./ma_boutique.network.json",
-      "description": "Browse the menu, filter by allergens, fill your cart and place a demo order at Ma-boutique.",
+      "description": "Browse the menu, filter by allergens, fill your cart and place a demo order at Akwaba Market.",
       "tags": ["agentified-website"],
       "sample_queries": [
         "Which products are free of gluten and milk, and which allergens do the others contain?",

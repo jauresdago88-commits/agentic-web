@@ -1,4 +1,4 @@
-// Ma-boutique: actions exposed to the agentic runtime.
+// Akwaba Market: actions exposed to the agentic runtime.
 // Tools become website_<name> for the model (see actions.agentTools).
 // Demo data: to be validated by the shop before any real use.
 

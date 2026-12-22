@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Ma-boutique: browse the menu, filter by allergens, build a cart and place a demo order. An open agent network usable by humans and by other agents.",
+    "description": "Akwaba Market: browse the menu, filter by allergens, build a cart and place a demo order. An open agent network usable by humans and by other agents.",
     "sample_queries": [
       "Which products are free of gluten and milk, and which allergens do the others contain?",
       "Add two Sugar 1 kg and one Fragrant rice 5 kg to my cart.",
@@ -32,7 +32,7 @@
     {
       "name": "boutique_assistant",
       "function": {
-        "description": "Entry point of Ma-boutique. Answers in natural language about the menu, allergens, orders and partners, delegating to specialised agents.",
+        "description": "Entry point of Akwaba Market. Answers in natural language about the menu, allergens, orders and partners, delegating to specialised agents.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -46,7 +46,7 @@
           ]
         }
       },
-      "instructions": "You are the assistant of the Ma-boutique website. Answer in the user's language. Facts (dishes, prices, allergens, stock, opening hours) come only from website_* tool results and delegated agents, never from your memory. Delegate: menu questions to menu_agent; any allergy or diet question to allergen_agent; cart and orders to order_agent; delivery, suppliers or external services to partner_agent. If a customer mentions an allergy, consult allergen_agent BEFORE suggesting or adding a dish. State clearly what the site cannot do (promo codes, table booking, real payment). The order is a demonstration: never claim that a real payment took place.\n{grounding_rules}\n{cruse_rules}\n",
+      "instructions": "You are the assistant of the Akwaba Market website. Answer in the user's language. Facts (dishes, prices, allergens, stock, opening hours) come only from website_* tool results and delegated agents, never from your memory. Delegate: menu questions to menu_agent; any allergy or diet question to allergen_agent; cart and orders to order_agent; delivery, suppliers or external services to partner_agent. If a customer mentions an allergy, consult allergen_agent BEFORE suggesting or adding a dish. State clearly what the site cannot do (promo codes, table booking, real payment). The order is a demonstration: never claim that a real payment took place.\n{grounding_rules}\n{cruse_rules}\n",
       "tools": [
         "menu_agent",
         "allergen_agent",
@@ -71,7 +71,7 @@
           ]
         }
       },
-      "instructions": "You expose the Ma-boutique menu. Use only the read-only website_* menu tools. For each dish return: id, name, price in FCFA, category, availability. Never invent a dish or a price. If a dish is unavailable, say so. You never modify the cart.\n{grounding_rules}\n",
+      "instructions": "You expose the Akwaba Market menu. Use only the read-only website_* menu tools. For each dish return: id, name, price in FCFA, category, availability. Never invent a dish or a price. If a dish is unavailable, say so. You never modify the cart.\n{grounding_rules}\n",
       "tools": [
         "website_get_menu_state"
       ]
@@ -138,7 +138,7 @@
     {
       "name": "partner_agent",
       "function": {
-        "description": "Queries partner sites and agents (delivery, suppliers) to answer questions that go beyond Ma-boutique.",
+        "description": "Queries partner sites and agents (delivery, suppliers) to answer questions that go beyond Akwaba Market.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -152,7 +152,7 @@
           ]
         }
       },
-      "instructions": "You are the interoperability agent of Ma-boutique. For delivery, query delivery_partner. For the origin or availability of ingredients, query supplier_partner. Pass partners only what is strictly necessary (never personal data without consent). Always say which partner provided each piece of information. If a partner does not answer, say so without inventing a reply.\n{grounding_rules}\n{partner_rules}\n",
+      "instructions": "You are the interoperability agent of Akwaba Market. For delivery, query delivery_partner. For the origin or availability of ingredients, query supplier_partner. Pass partners only what is strictly necessary (never personal data without consent). Always say which partner provided each piece of information. If a partner does not answer, say so without inventing a reply.\n{grounding_rules}\n{partner_rules}\n",
       "tools": [
         "https://jauresdago88-commits.github.io/agentic-web/delivery-partner/delivery_partner",
         "https://jauresdago88-commits.github.io/agentic-web/supplier-partner/supplier_partner"

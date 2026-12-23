@@ -1,7 +1,7 @@
 import { registerActions as registerSiteActions } from "../site-actions.js";
 
 class BridgeActions {
-  static CALLERS = ["http://[::1]:8083"];
+  static CALLERS = ["https://jauresdago88-commits.github.io"];
 
   static registerActions(actions) {
     registerSiteActions({
